@@ -40,6 +40,7 @@
 - **05-knowledge-sharing**：实施案例与最佳实践
 - **06-open-source**：推荐技术栈与开源工具
 - **07-enterprise-integration**：企业系统集成方案
+- **08-agent-framework**：企业智能体框架与市场平台
 
 ## 🚀 快速开始
 
