@@ -11,22 +11,46 @@
 - **权限管理**：基于角色的访问控制（RBAC）
 - **安全审计**：完整的登录和权限验证日志
 
-### 推荐方案
+### 产品对比分析
 
-**Authelia（推荐中小企业）**
-- 轻量级部署，资源占用少
-- 支持多种认证方式（LDAP、文件、数据库）
-- 内置 2FA 支持
-- Docker 容器化部署
+| 特性 | Authelia | Authentik | Casdoor | Keycloak |
+|------|----------|-----------|---------|----------|
+| **定位** | 轻量级反向代理认证 | 现代化身份管理 | 开源身份平台 | 企业级身份管理 |
+| **部署复杂度** | ⭐⭐ 简单 | ⭐⭐⭐ 中等 | ⭐⭐⭐ 中等 | ⭐⭐⭐⭐ 复杂 |
+| **资源占用** | 低（50MB） | 中等（200MB） | 中等（150MB） | 高（500MB+） |
+| **协议支持** | OAuth2, OIDC | OAuth2, OIDC, SAML | OAuth2, OIDC, SAML | OAuth2, OIDC, SAML |
+| **LDAP/AD集成** | ✅ 原生支持 | ✅ 原生支持 | ✅ 原生支持 | ✅ 原生支持 |
+| **多租户** | ❌ 不支持 | ✅ 支持 | ✅ 支持 | ✅ 支持 |
+| **管理界面** | 配置文件 | 现代化Web UI | 现代化Web UI | 功能完整Web UI |
+| **高可用** | ❌ 单实例 | ✅ 集群支持 | ✅ 集群支持 | ✅ 集群支持 |
+| **社区活跃度** | ⭐⭐⭐ 活跃 | ⭐⭐⭐⭐ 很活跃 | ⭐⭐⭐ 活跃 | ⭐⭐⭐⭐⭐ 非常活跃 |
+| **商业支持** | 社区版本 | 企业版可选 | 企业版可选 | Red Hat支持 |
 
-**Keycloak（推荐大型企业）**
-- 功能完整的企业级身份管理
-- 丰富的协议支持（OAuth2、SAML、OpenID Connect）
-- 高可用集群部署
-- 完善的管理界面
+### 选型建议
 
-### 快速部署
+**🏠 小型企业（< 100用户）- 推荐 Authelia**
+- 部署简单，维护成本低
+- 资源占用少，适合单机部署
+- 配置灵活，满足基本SSO需求
 
+**🏢 中型企业（100-1000用户）- 推荐 Authentik**
+- 现代化界面，用户体验好
+- 支持多租户，便于组织管理
+- 活跃的社区和良好的文档
+
+**🏭 大型企业（1000+用户）- 推荐 Keycloak**
+- 功能最完整，企业级特性丰富
+- 高可用集群，支持大规模部署
+- Red Hat商业支持，稳定可靠
+
+**🚀 创新型企业 - 推荐 Casdoor**
+- 中国团队开发，本土化支持好
+- 现代化架构，性能优秀
+- 快速迭代，新特性支持及时
+
+### 快速部署示例
+
+**Authelia 部署**
 ```yaml
 # docker-compose.yml
 version: '3.8'
@@ -40,6 +64,47 @@ services:
       - "9091:9091"
     environment:
       - TZ=Asia/Shanghai
+```
+
+**Authentik 部署**
+```yaml
+version: '3.8'
+services:
+  authentik-server:
+    image: ghcr.io/goauthentik/server:latest
+    command: server
+    environment:
+      AUTHENTIK_REDIS__HOST: redis
+      AUTHENTIK_POSTGRESQL__HOST: postgresql
+    ports:
+      - "9000:9000"
+      - "9443:9443"
+```
+
+**Casdoor 部署**
+```yaml
+version: '3.8'
+services:
+  casdoor:
+    image: casbin/casdoor:latest
+    ports:
+      - "8000:8000"
+    environment:
+      - RUNNING_IN_DOCKER=true
+```
+
+**Keycloak 部署**
+```yaml
+version: '3.8'
+services:
+  keycloak:
+    image: quay.io/keycloak/keycloak:latest
+    command: start-dev
+    environment:
+      KEYCLOAK_ADMIN: admin
+      KEYCLOAK_ADMIN_PASSWORD: admin
+    ports:
+      - "8080:8080"
 ```
 
 ## 🔗 MCP 服务平台
@@ -128,9 +193,10 @@ services:
 ## 🛠️ 推荐技术栈
 
 ### 认证服务
-- **Authelia**：轻量级，适合中小企业
-- **Keycloak**：企业级，功能完整
-- **Authentik**：现代化界面，易于管理
+- **Authelia**：轻量级，适合中小企业，配置简单
+- **Authentik**：现代化界面，用户体验好，多租户支持
+- **Casdoor**：中国团队开发，本土化支持，性能优秀
+- **Keycloak**：企业级，功能完整，Red Hat商业支持
 
 ### MCP 服务平台
 - **注册中心**：自研服务注册和发现

@@ -159,7 +159,9 @@
 
 ## 6. 配置示例
 
-### OAuth2 配置示例（Authelia）
+### OAuth2 配置示例
+
+#### Authelia 配置示例
 
 ```yaml
 # authelia/configuration.yml
@@ -182,6 +184,71 @@ identity_providers:
         secret: $pbkdf2-sha512$310000$...
         redirect_uris:
           - https://dify.example.com/oauth/callback
+```
+
+#### Authentik 配置示例
+
+```yaml
+# authentik/docker-compose.yml
+version: '3.8'
+services:
+  authentik-server:
+    image: ghcr.io/goauthentik/server:latest
+    command: server
+    environment:
+      AUTHENTIK_REDIS__HOST: redis
+      AUTHENTIK_POSTGRESQL__HOST: postgresql
+      AUTHENTIK_SECRET_KEY: your-secret-key
+    volumes:
+      - ./media:/media
+      - ./custom-templates:/templates
+    ports:
+      - "9000:9000"
+      - "9443:9443"
+```
+
+#### Casdoor 配置示例
+
+```yaml
+# casdoor/app.conf
+appname = casdoor
+httpport = 8000
+runmode = dev
+SessionOn = true
+copyrequestbody = true
+
+[database]
+driverName = mysql
+dataSourceName = root:123456@tcp(localhost:3306)/casdoor
+dbName = casdoor
+
+[ldap]
+host = localhost
+port = 389
+admin = cn=admin,dc=example,dc=com
+passwd = 123456
+baseDn = ou=People,dc=example,dc=com
+```
+
+#### Keycloak 配置示例
+
+```yaml
+# keycloak/docker-compose.yml
+version: '3.8'
+services:
+  keycloak:
+    image: quay.io/keycloak/keycloak:latest
+    command: start
+    environment:
+      KC_HOSTNAME: keycloak.example.com
+      KC_DB: postgres
+      KC_DB_URL: jdbc:postgresql://postgres:5432/keycloak
+      KC_DB_USERNAME: keycloak
+      KC_DB_PASSWORD: password
+      KEYCLOAK_ADMIN: admin
+      KEYCLOAK_ADMIN_PASSWORD: admin
+    ports:
+      - "8080:8080"
 ```
 
 ### MCP 连接器配置示例
@@ -245,6 +312,9 @@ identity_providers:
 - [OAuth 2.0 RFC 6749](https://tools.ietf.org/html/rfc6749)
 - [MCP Protocol Specification](https://spec.modelcontextprotocol.io/)
 - [Authelia Documentation](https://www.authelia.com/docs/)
+- [Authentik Documentation](https://docs.goauthentik.io/)
+- [Casdoor Documentation](https://casdoor.org/docs/)
+- [Keycloak Documentation](https://www.keycloak.org/documentation)
 - [Dify Documentation](https://docs.dify.ai/)
 - [n8n Documentation](https://docs.n8n.io/)
 
